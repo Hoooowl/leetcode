@@ -1,6 +1,5 @@
 {
     "leetcode.compilerPath": "clang++",
-    "clangd.path": "/usr/bin/clangd",
     "clangd.arguments": [
         "--background-index",
         "--clang-tidy",
@@ -8,7 +7,7 @@
         "--header-insertion=never",
         "--pch-storage=memory",
         "--fallback-style=llvm",
-        "--query-driver=/usr/bin/clang++,/usr/bin/g++,/usr/bin/c++,/usr/bin/gcc"
+        "--query-driver=/usr/bin/clang++,/usr/bin/g++,/usr/bin/c++,/usr/bin/gcc,/opt/homebrew/opt/llvm/bin/clang++,/opt/homebrew/bin/clang++"
     ],
     "editor.formatOnSave": true,
     "editor.tabSize": 4,

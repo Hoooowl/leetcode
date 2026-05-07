@@ -22,13 +22,42 @@
    - `clangd`
    - 一个 C++ 编译器：`clang++` 或 `g++`
 
-Ubuntu 可以直接安装：
+### Ubuntu
 
 ```bash
 sudo apt install clangd clang build-essential
 ```
 
-当前工作区默认用 `clang++` 编译。
+### macOS
+
+先安装 Apple 命令行工具：
+
+```bash
+xcode-select --install
+```
+
+这一步会提供系统自带的 `clang++`，通常已经可以构建和运行题目。
+
+如果希望使用 Homebrew 版本的 `clangd`，再安装 LLVM：
+
+```bash
+brew install llvm
+```
+
+安装后确认 VS Code 能找到 `clangd`：
+
+```bash
+clangd --version
+```
+
+如果命令找不到，可以把 Homebrew LLVM 加到 shell 配置里。Apple Silicon Mac 通常使用：
+
+```bash
+echo 'export PATH="/opt/homebrew/opt/llvm/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+当前工作区默认用 `clang++` 编译。Ubuntu 和 macOS 都可以直接使用这个默认值。
 
 如果你想切回 `g++`，把 `.vscode/settings.json` 里的 `leetcode.compilerPath` 改成 `g++` 即可。
 
