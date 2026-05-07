@@ -1,0 +1,72 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "leetcode: prepare build dir",
+            "type": "shell",
+            "command": "mkdir",
+            "args": [
+                "-p",
+                "${workspaceFolder}/build/${relativeFileDirname}"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "leetcode: build active file",
+            "type": "shell",
+            "dependsOn": [
+                "leetcode: prepare build dir"
+            ],
+            "command": "${config:leetcode.compilerPath}",
+            "args": [
+                "-std=c++20",
+                "-Wall",
+                "-Wextra",
+                "-Wshadow",
+                "-Wconversion",
+                "-Wno-sign-conversion",
+                "-Wpedantic",
+                "-g",
+                "-O0",
+                "-DLOCAL",
+                "-I${workspaceFolder}",
+                "${file}",
+                "-o",
+                "${workspaceFolder}/build/${relativeFileDirname}/${fileBasenameNoExtension}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "leetcode: run active file",
+            "type": "shell",
+            "dependsOn": [
+                "leetcode: build active file"
+            ],
+            "command": "${workspaceFolder}/build/${relativeFileDirname}/${fileBasenameNoExtension}",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "leetcode: clean build",
+            "type": "shell",
+            "command": "rm",
+            "args": [
+                "-rf",
+                "${workspaceFolder}/build"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
+
